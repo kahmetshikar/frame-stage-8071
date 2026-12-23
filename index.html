@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#09090b">
+  <title>Mobile Preview Hub</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #09090b; color: #f4f4f5; min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 20px 16px 48px;
+    }
+    header, .guide-wrap, .grid { max-width: 960px; margin: 0 auto; }
+    header { margin-bottom: 16px; }
+    header h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.3px; }
+    header p { font-size: 13px; color: #a1a1aa; margin-top: 6px; line-height: 1.5; }
+
+    /* Collapsible Guide */
+    .guide-wrap { margin-bottom: 22px; }
+    details.guide {
+      background: #18181b; border: 1px solid #27272a; border-radius: 16px; overflow: hidden;
+    }
+    details.guide summary {
+      list-style: none; cursor: pointer; padding: 14px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      font-size: 15px; font-weight: 700; color: #fafafa;
+    }
+    details.guide summary::-webkit-details-marker { display: none; }
+    details.guide summary::after {
+      content: "Развернуть ▾"; font-size: 12px; font-weight: 600; color: #a1a1aa;
+    }
+    details.guide[open] summary::after { content: "Свернуть ▴"; }
+    details.guide[open] summary { border-bottom: 1px solid #27272a; }
+    .guide-body {
+      padding: 16px; display: flex; flex-direction: column; gap: 16px;
+      font-size: 13px; line-height: 1.55; color: #d4d4d8;
+    }
+    .guide-body h3 {
+      font-size: 13px; font-weight: 700; color: #fff; text-transform: uppercase;
+      letter-spacing: 0.4px; margin-bottom: 6px;
+    }
+    .guide-body ul, .guide-body ol { padding-left: 18px; display: flex; flex-direction: column; gap: 5px; }
+    .guide-body code {
+      background: #27272a; color: #f4f4f5; padding: 1px 6px; border-radius: 6px;
+      font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .guide-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px;
+    }
+    .guide-item {
+      background: #09090b; border: 1px solid #27272a; border-radius: 12px; padding: 12px;
+    }
+    .guide-item strong { color: #fff; display: block; margin-bottom: 4px; font-size: 13px; }
+    .guide-item p { font-size: 12px; color: #a1a1aa; line-height: 1.45; }
+
+    /* Cards */
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px;
+    }
+    .card {
+      background: #18181b; border: 1px solid #27272a; border-radius: 16px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .thumb-wrap { position: relative; display: block; aspect-ratio: 9 / 12; overflow: hidden; background: #000; }
+    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .geo-badge {
+      position: absolute; top: 10px; left: 10px; padding: 3px 9px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; color: #fff;
+    }
+    .dur-badge {
+      position: absolute; bottom: 10px; right: 10px; padding: 3px 8px; border-radius: 8px;
+      background: rgba(0,0,0,0.75); font-size: 11px; font-weight: 600; color: #fff;
+    }
+    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card-body h2 { font-size: 16px; font-weight: 700; }
+    .cp-list { font-size: 12px; color: #a1a1aa; line-height: 1.45; }
+    .card-steps {
+      background: #09090b; border: 1px solid #27272a; border-radius: 10px; padding: 9px 10px;
+      font-size: 11.5px; color: #d4d4d8; line-height: 1.45; flex: 1;
+    }
+    .card-steps b { color: #fff; }
+    .actions { display: flex; gap: 8px; margin-top: 4px; }
+    .btn {
+      flex: 1; text-align: center; text-decoration: none; font-size: 13px; font-weight: 700;
+      padding: 10px 12px; border-radius: 10px; color: #fff;
+    }
+    .btn.ghost { background: #27272a; color: #e4e4e7; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mobile Preview Hub</h1>
+    <p>Откройте нужную игру на телефоне и добавьте на главный экран для офлайн-самосъёма. Экран игры открывается полностью чистым (пауза на 0.0s).</p>
+  </header>
+
+  <section class="guide-wrap">
+    <details class="guide">
+      <summary>📖 Инструкция по использованию и схема нажатий</summary>
+      <div class="guide-body">
+        <div>
+          <h3>1. Установка PWA на телефон (офлайн-режим)</h3>
+          <ul>
+            <li><b>Android (Chrome):</b> откройте игру → меню <code>⋮</code> → <b>«Добавить на главный экран»</b> / «Установить приложение».</li>
+            <li><b>iPhone (Safari):</b> откройте игру → кнопка <b>«Поделиться»</b> (<code>↑</code>) → <b>«На экран „Домой“»</b>.</li>
+            <li>После первого открытия видео кэшируется через Service Worker (<code>v3</code>) и работает без интернета.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>2. Общие жесты (одинаковы для всех 5 игр)</h3>
+          <ul>
+            <li><b>Чистый старт:</b> при открытии игра сразу стоит на паузе на первом кадре (<code>0.0s</code>) без надписей и кнопок поверх экрана.</li>
+            <li><b>Верхние 20% экрана (область логотипа):</b> невидимая зона подготовки — тап по ней переводит экран в <b>fullscreen</b> и <b>разблокирует звук</b>, оставляя видео на паузе <code>0.0s</code>. Жмите сюда <i>до</i> начала съёмки.</li>
+            <li><b>Training Mode (подсветка зон):</b> открывается кнопкой <b>«Training»</b> с витрины или <b>тройным тапом в левый верхний угол</b> (зона <code>64×64 px</code>) прямо внутри игры. Выключается кнопкой <code>Training: ON</code> или повторным тройным тапом.</li>
+            <li><b>Вибро-подсказка:</b> короткий импульс <code>40 мс</code> срабатывает за <code>0.35s</code> до каждого ключевого момента (и на автопаузе в Джокерах). <i>Работает на Android; на iOS Safari вибро из браузера системой не поддерживается.</i></li>
+            <li><b>Новый дубль (сброс):</b> когда ролик доиграл до конца, тап по кнопке <b>Spin</b> (в Джокерах) сбрасывает игру на паузу <code>0.0s</code>, а тап по экрану (в Rocketon / Chicken Wars) запускает ролик заново с <code>0.0s</code>.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>3. Пошаговые сценарии по каждой игре</h3>
+          <div class="guide-grid">
+            <div class="guide-item">
+              <strong>Joker's Classic (AR · 15.65s)</strong>
+              <p><b>Spin:</b> центр внизу (<code>y: 64–88%</code>).<br>
+              1) Тап по верхним 20% (fullscreen + звук).<br>
+              2) <b>1-й тап Spin</b> → старт 1-го спина (<code>0.65s</code>).<br>
+              3) <b>Автопауза на 3.75s</b> (после остановки барабанов + вибро).<br>
+              4) <b>2-й тап Spin</b> → <code>4.05s</code>, 2-й спин и <b>MEGA 3.000.000</b> (вибро на <code>9.80s</code>) до конца.<br>
+              5) Тап Spin в конце → сброс на <code>0.0s</code>.</p>
+            </div>
+            <div class="guide-item">
+              <strong>Joker's Hot (AR · 15.57s)</strong>
+              <p><b>Spin:</b> центр внизу (<code>y: 65–89%</code>).<br>
+              1) Тап по верхним 20% (fullscreen + звук).<br>
+              2) <b>1-й тап Spin</b> → старт 1-го спина (<code>1.30s</code>).<br>
+              3) <b>Автопауза на 2.85s</b> (после остановки барабанов + вибро).<br>
+              4) <b>2-й тап Spin</b> → <code>4.15s</code>, 2-й спин и <b>MEGA 4.000.000</b> (вибро на <code>9.10s</code>) до конца.<br>
+              5) Тап Spin в конце → сброс на <code>0.0s</code>.</p>
+            </div>
+            <div class="guide-item">
+              <strong>Joker's Wild (AR · 15.88s)</strong>
+              <p><b>Spin:</b> центр внизу (<code>y: 68–92%</code>).<br>
+              1) Тап по верхним 20% (fullscreen + звук).<br>
+              2) <b>1-й тап Spin</b> → старт 1-го спина (<code>0.85s</code>).<br>
+              3) <b>Автопауза на 3.80s</b> (после остановки барабанов + вибро).<br>
+              4) <b>2-й тап Spin</b> → <code>4.25s</code>, 2-й спин и <b>MEGA 3.400.000</b> (вибро на <code>9.70s</code>) до конца.<br>
+              5) Тап Spin в конце → сброс на <code>0.0s</code>.</p>
+            </div>
+            <div class="guide-item">
+              <strong>Rocketon (MY · 14.33s)</strong>
+              <p><b>Зона:</b> нижние 80% экрана (кнопка Cashout на <code>y: 61–71%</code>).<br>
+              1) Тап по верхним 20% (fullscreen + звук, старт на <code>~1.10x</code>).<br>
+              2) Тап по нижней части экрана → запуск полёта.<br>
+              3) Вибро на <code>6.15s</code> (разгон <code>~9.5x</code>) и на <code>11.10s</code> (кэшаут <b>5 120</b> на <code>11.45s</code> — жмите Cashout).<br>
+              4) Тап в конце → повтор с <code>0.0s</code>.</p>
+            </div>
+            <div class="guide-item">
+              <strong>Chicken Wars (MY · 11.63s)</strong>
+              <p><b>Непрерывный прогон без пауз:</b><br>
+              1) <b>1-й тап в любом месте</b> → включает звук и запускает ролик от <code>0.0s</code> до конца (<code>11.63s</code>).<br>
+              2) Во время игры <b>все касания игнорируются</b> — можно свободно имитировать тапы на камеру.<br>
+              3) Вибро за <code>0.30s</code> до каждого прыжка и кэшаута: <code>1.55</code>, <code>2.35</code>, <code>3.55</code>, <code>4.75</code>, <code>5.95</code>, <code>7.05</code>, <code>8.25</code>, <code>9.05s</code>.<br>
+              4) После окончания ролика (<code>ended</code>) тап сбрасывает на <code>0.0s</code> на паузу.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <main class="grid">
+    <article class="card">
+      <a class="thumb-wrap" href="./ar_joker_classic/">
+        <img src="./ar_joker_classic/thumb.jpg" alt="Joker's Classic" loading="lazy">
+        <span class="geo-badge" style="background:#a855f7">AR</span>
+        <span class="dur-badge">15.65s</span>
+      </a>
+      <div class="card-body">
+        <h2>Joker's Classic</h2>
+        <div class="card-steps">
+          <b>Ручной 2-й спин:</b> верхние 20% (fullscreen) → <b>Spin #1</b> (<code>0.65s</code>) → автопауза <code>3.75s</code> → <b>Spin #2</b> (<code>4.05s</code> → MEGA <code>3.000.000</code>).
+        </div>
+        <div class="actions">
+          <a class="btn primary" style="background:#a855f7" href="./ar_joker_classic/">Open PWA</a>
+          <a class="btn ghost" href="./ar_joker_classic/?train=1">Training</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="thumb-wrap" href="./ar_joker_hot/">
+        <img src="./ar_joker_hot/thumb.jpg" alt="Joker's Hot" loading="lazy">
+        <span class="geo-badge" style="background:#f97316">AR</span>
+        <span class="dur-badge">15.57s</span>
+      </a>
+      <div class="card-body">
+        <h2>Joker's Hot</h2>
+        <div class="card-steps">
+          <b>Ручной 2-й спин:</b> верхние 20% (fullscreen) → <b>Spin #1</b> (<code>1.30s</code>) → автопауза <code>2.85s</code> → <b>Spin #2</b> (<code>4.15s</code> → MEGA <code>4.000.000</code>).
+        </div>
+        <div class="actions">
+          <a class="btn primary" style="background:#f97316" href="./ar_joker_hot/">Open PWA</a>
+          <a class="btn ghost" href="./ar_joker_hot/?train=1">Training</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="thumb-wrap" href="./ar_joker_wild/">
+        <img src="./ar_joker_wild/thumb.jpg" alt="Joker's Wild" loading="lazy">
+        <span class="geo-badge" style="background:#14b8a6">AR</span>
+        <span class="dur-badge">15.88s</span>
+      </a>
+      <div class="card-body">
+        <h2>Joker's Wild</h2>
+        <div class="card-steps">
+          <b>Ручной 2-й спин:</b> верхние 20% (fullscreen) → <b>Spin #1</b> (<code>0.85s</code>) → автопауза <code>3.80s</code> → <b>Spin #2</b> (<code>4.25s</code> → MEGA <code>3.400.000</code>).
+        </div>
+        <div class="actions">
+          <a class="btn primary" style="background:#14b8a6" href="./ar_joker_wild/">Open PWA</a>
+          <a class="btn ghost" href="./ar_joker_wild/?train=1">Training</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="thumb-wrap" href="./my_rocketon/">
+        <img src="./my_rocketon/thumb.jpg" alt="Rocketon" loading="lazy">
+        <span class="geo-badge" style="background:#3b82f6">MY</span>
+        <span class="dur-badge">14.33s</span>
+      </a>
+      <div class="card-body">
+        <h2>Rocketon</h2>
+        <div class="card-steps">
+          <b>Полёт + кэшаут:</b> верхние 20% (fullscreen) → тап внизу (старт с <code>1.10x</code>) → вибро <code>11.10s</code> → тап <b>Cashout</b> на <code>11.45s</code> (<code>5 120</code>).
+        </div>
+        <div class="actions">
+          <a class="btn primary" style="background:#3b82f6" href="./my_rocketon/">Open PWA</a>
+          <a class="btn ghost" href="./my_rocketon/?train=1">Training</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="thumb-wrap" href="./my_chicken_wars/">
+        <img src="./my_chicken_wars/thumb.jpg" alt="Chicken Wars" loading="lazy">
+        <span class="geo-badge" style="background:#eab308">MY</span>
+        <span class="dur-badge">11.63s</span>
+      </a>
+      <div class="card-body">
+        <h2>Chicken Wars</h2>
+        <div class="card-steps">
+          <b>Непрерывный прогон:</b> 1-й тап в любом месте → звук + старт до конца (все тапы во время игры игнорируются, 8 вибро-подсказок за <code>0.30s</code>) → тап после конца сбрасывает на <code>0.0s</code>.
+        </div>
+        <div class="actions">
+          <a class="btn primary" style="background:#eab308" href="./my_chicken_wars/">Open PWA</a>
+        </div>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

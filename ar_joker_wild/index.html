@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#000000">
+  <title>Joker's Wild</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden; background: #000;
+      touch-action: none; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    #stage {
+      position: fixed; inset: 0; width: 100%; height: 100%; overflow: hidden; background: #000;
+    }
+    #vid {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    #topUnlockZone {
+      position: fixed; top: 0; left: 0; width: 100%; height: 20%; z-index: 18;
+    }
+    #spinHitZone {
+      position: fixed; z-index: 20; display: none;
+    }
+    #cornerTrigger {
+      position: fixed; top: 0; left: 0; width: 64px; height: 64px; z-index: 25;
+    }
+    #zonesLayer {
+      position: fixed; inset: 0; z-index: 22; pointer-events: none; display: none;
+    }
+    body.training #zonesLayer { display: block; }
+    .tap-zone {
+      position: absolute; border: 2px dashed rgba(255,255,255,0.55); border-radius: 16px;
+      background: rgba(255,255,255,0.08); pointer-events: auto;
+      display: flex; align-items: flex-start; justify-content: center; padding-top: 6px;
+      transition: all 0.15s ease;
+    }
+    .tap-zone.active {
+      border-color: #22c55e; background: rgba(34, 197, 94, 0.24);
+      box-shadow: 0 0 24px rgba(34, 197, 94, 0.65);
+    }
+    .zone-badge {
+      background: rgba(0,0,0,0.78); color: #fff; font-size: 11px; font-weight: 600;
+      padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+    }
+    #trainingHud {
+      position: fixed; top: env(safe-area-inset-top, 10px); left: 10px; right: 10px; z-index: 26;
+      display: none; align-items: center; justify-content: space-between; gap: 8px;
+      background: rgba(15, 23, 42, 0.86); color: #fff; padding: 8px 12px; border-radius: 12px;
+      font-size: 12px; backdrop-filter: blur(8px);
+    }
+    body.training #trainingHud { display: flex; }
+    #trainToggle {
+      background: #14b8a6; color: #fff; border: none; border-radius: 8px;
+      padding: 6px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    #cpBar {
+      position: fixed; bottom: calc(env(safe-area-inset-bottom, 10px) + 8px); left: 10px; right: 10px; z-index: 26;
+      display: none; gap: 6px; flex-wrap: wrap; justify-content: center;
+    }
+    body.training #cpBar { display: flex; }
+    .cp-btn {
+      background: rgba(15, 23, 42, 0.9); color: #fff; border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <video id="vid" src="./video.mp4" playsinline webkit-playsinline preload="auto"></video>
+    <div id="topUnlockZone"></div>
+    <div id="spinHitZone"></div>
+    <div id="zonesLayer"></div>
+    <div id="cornerTrigger"></div>
+    <div id="trainingHud">
+      <div>
+        <div id="hudTime" style="font-weight:700;">0.00s</div>
+        <div id="hudNext" style="opacity:0.8;font-size:11px;">Paused</div>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <a href="../" style="color:#94a3b8;text-decoration:none;font-size:11px;padding:6px;">Home</a>
+        <button id="trainToggle" type="button">Training: ON</button>
+      </div>
+    </div>
+    <div id="cpBar"></div>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>
